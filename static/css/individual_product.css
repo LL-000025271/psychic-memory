@@ -1,0 +1,270 @@
+/* PRODUCT TITLE */
+.product-name {
+    margin-top: 40px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* PRODUCER + PRICE */
+.product-price {
+    font-size: 1rem;
+    color: #777;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* PRODUCT IMAGE */
+img.product {
+    width: 80%;
+    max-width: 700px;
+    border-radius: 15px;
+    display: block;
+    margin: 0 auto 20px auto;
+}
+
+/* BUTTON GROUP */
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+/* BUTTONS */
+.add-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    background: transparent;
+    border: 2px solid #42B00F;
+    color: #42B00F;
+
+}
+
+/* Hover effect */
+.add-btn:hover {
+    background: #42B00F;
+    color: white;
+}
+
+/* OUT OF STOCK */
+.out-of-stock {
+    color: #ff0000;
+}
+
+button.out-of-stock {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    background: transparent;
+    border: 2px solid #ccc;
+    color: #ccc;
+}
+
+.add-btn.secondary {
+    background: #745001;
+    color: white;
+    border: 2px solid #745001;
+}
+
+.add-btn.secondary:hover {
+    background: transparent;
+    border: 2px solid #745001;
+    color: #745001;
+}
+
+/* DESCRIPTION SECTION */
+.description {
+    max-width: 700px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+.description.h3 {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.description.h4 {
+    font-size: 0.95rem;
+    color: #252020;
+    line-height: 1.7;
+}
+
+/* REVIEW SECTION */
+.review {
+    margin: 80px auto;
+    max-width: 600px;
+    text-align: center;
+}
+
+.review img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ddd;
+}
+
+.review h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.review h2 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.review h3 {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* Media Queries for Mobile */
+@media screen and (max-width: 768px) {
+    /* PRODUCT TITLE */
+    .product-name {
+        font-size: 2rem; /* Reduce font size */
+        margin-top: 20px;
+    }
+
+    /* PRODUCER + PRICE */
+    .product-price {
+        font-size: 0.9rem;
+    }
+
+    /* PRODUCT IMAGE */
+    img.product {
+        width: 90%;
+        max-width: 600px;
+    }
+
+    /* BUTTON GROUP */
+    .button-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* BUTTONS */
+    .add-btn {
+        width: 100%; /* Make buttons full width */
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    /* DESCRIPTION SECTION */
+    .description {
+        max-width: 90%; /* Take up more space */
+        padding: 0 15px;
+    }
+
+    .description.h3 {
+        font-size: 1.4rem;
+    }
+
+    .description.h4 {
+        font-size: 0.85rem;
+    }
+
+    /* REVIEW SECTION */
+    .review {
+        margin: 40px auto;
+        max-width: 90%;
+    }
+
+    .review img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .review h1 {
+        font-size: 1.6rem;
+    }
+
+    .review h2 {
+        font-size: 0.9rem;
+    }
+
+    .review h3 {
+        font-size: 0.8rem;
+    }
+}
+
+/* Extra small devices (max-width: 480px) */
+@media screen and (max-width: 480px) {
+    /* PRODUCT TITLE */
+    .product-name {
+        font-size: 1.8rem;
+    }
+
+    /* PRODUCER + PRICE */
+    .product-price {
+        font-size: 0.85rem;
+    }
+
+    /* PRODUCT IMAGE */
+    img.product {
+        width: 95%;
+        max-width: 500px;
+    }
+
+    /* BUTTON GROUP */
+    .button-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .add-btn {
+        width: 100%; /* Full width for mobile */
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    /* DESCRIPTION SECTION */
+    .description {
+        max-width: 100%; /* Full width on smaller screens */
+        padding: 0 10px;
+    }
+
+    .description.h3 {
+        font-size: 1.2rem;
+    }
+
+    .description.h4 {
+        font-size: 0.85rem;
+    }
+
+    /* REVIEW SECTION */
+    .review {
+        margin: 30px auto;
+        max-width: 100%;
+    }
+
+    .review img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .review h1 {
+        font-size: 1.4rem;
+    }
+
+    .review h2 {
+        font-size: 0.85rem;
+    }
+
+    .review h3 {
+        font-size: 0.75rem;
+    }
+}

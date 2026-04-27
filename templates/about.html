@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLH | About</title>
+    <link rel="icon" href="/static/images/company_identity/GLH_logo.ico">
+    <link rel="stylesheet" href="/static/css/about.css">
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="about-us">
+        <div class="about-us-text">
+            <h1 id="about-us">About us</h1>
+            <h2>
+                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque
+                sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor.
+                Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia
+                integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per
+                conubia nostra inceptos himenaeos.
+            </h2>
+            <a href="/#reviews" class="btn">View all our Reviews</a>
+        </div>
+        <img src="/static/images/decorative/about_hero.jpg" alt="Photo of GLH Farm Shop">
+    </div>
+
+    <div class="location">
+        <img src="/static/images/icons/about_map.png" alt="Map icon">
+
+        <div class="location-text">
+            <h1 id="location">Where are we?</h1>
+            <h2 class="location">
+                We are located at:<br>
+                Greenfield Local Hub<br>
+                Greenfield<br>
+                Oldham<br>
+                OL3 7LQ
+            </h2>
+            <a href="http://maps.google.com" class="btn">Go to maps</a>
+        </div>
+    </div>
+
+   <h1 class="page-title">Our Producers</h1>
+    <h2 class="page-subtitle">
+        Read below about all of our producers selling on our site!
+    </h2>
+
+    <div class="producers-container">
+      {% for producer in producers %}
+        <div class="producer-card" id="{{ producer[0] }}">
+            <img class="producer-profile" src="/static/images/icons/about-profile.png" alt="Generic profile icon of a man in a suit">
+
+            <div class="producer-info">
+                <h3 class="producer-name">{{ producer[1] }}</h3>
+                <p class="producer-description">{{ producer[4] }}</p>
+                <p class="producer-email">{{ producer[2] }}</p>
+            </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% include 'footer.html' %}
+</body>
+</html>

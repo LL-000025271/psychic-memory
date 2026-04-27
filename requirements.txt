@@ -1,0 +1,3 @@
+Flask==3.0.0
+flask-shoppingcart==0.1.0
+argon2-cffi==23.1.0

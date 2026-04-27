@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLH | {{ customer[1] }}</title>
+    <link rel="icon" href="/static/images/company_identity/GLH_logo.ico">
+    <link rel="stylesheet" href="/static/css/customer_dashboard.css">
+    <script src="/static/js/customer_dashboard.js" defer></script>
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <h1 class="welcome">Welcome {{ customer[1] }}</h1>
+    <h2 class="points">Total loyalty points: {{ customer[4] }}</h2>
+    <h2 class="points">Every 10 points is £1 off!</h2>
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+    <div class="details">
+        <a href="#" class="details" id="details">
+            <img src="/static/images/icons/dashboard_edit_details.png"
+                     alt="Green icon with a user profile and lines to resemble sentences and a pencil">
+            <p>View & edit details</p>
+        </a>
+    </div>
+    <div class="popup" id="details-popup">
+        <div class="popup-details">
+            <img src="/static/images/icons/about-profile.png" alt="Generic profile icon of a man in a suit"><br>
+            <form action="/edit-customer-details" method="post">
+                <label for="name">Name</label><br>
+                <input type="text" id="name" name="name" placeholder="{{ customer[1] }}"><br>
+
+                <label for="email">Email</label><br>
+                <input type="email" id="email" name="email" placeholder="{{ customer[2] }}"><br>
+
+                <label for="password">Password</label><br>
+                <input type="password" name="password" id="password"
+                   pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                   title="Must contain at least one number and one uppercase and lowercase letter,
+                   and at least 8 or more characters" placeholder="**********"><br>
+
+                <button type="submit" class="like" name="foo" value="bar">Submit</button>
+
+                <span class="close-btn">&times;</span>
+            </form>
+        </div>
+    </div>
+
+    <h2 class="subtitle">Current Orders</h2>
+    {% if current_orders %}
+        <div class="order-container">
+            {% for order in current_orders %}
+                <div class="order-card">
+                    <h1>Ordered on: {{ order.order_date }}</h1>
+                    <h1>Product: {{ order.product_name }}</h1>
+                    <h1>Quantity: {{ order.quantity }}</h1>
+                    <h1>Method: {{ order.method }}</h1>
+                    <h1>Date for: {{ order.col_del_date }}</h1>
+                    <h1>Status: {{ order.status }}</h1>
+
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <h2 class="empty">No orders to show</h2>
+    {% endif %}
+
+    <h2 class="subtitle">Past Orders</h2>
+    {% if past_orders %}
+        <div class="order-container">
+            {% for order in past_orders %}
+                <div class="order-card">
+                    <h1>Ordered on: {{ order.order_date }}</h1>
+                    <h1>Product: {{ order.product_name }}</h1>
+                    <h1>Quantity: {{ order.quantity }}</h1>
+                    <h1>Method: {{ order.method }}</h1>
+                    <h1>Date for: {{ order.col_del_date }}</h1>
+                    <h1>Status: {{ order.status }}</h1>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <h2 class="empty">No orders to show</h2>
+    {% endif %}
+    <br>
+    {% include 'footer.html' %}
+</body>
+</html>

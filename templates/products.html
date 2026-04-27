@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLH | Products</title>
+    <link rel="icon" href="/static/images/company_identity/GLH_logo.ico">
+    <link rel="stylesheet" href="/static/css/products.css">
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <div class="page-content">
+        {% if search == False %}
+            <h1 class="title">Products</h1>
+        {% elif search == True %}
+            <h1 class="title">Products based on search: {{ user_search }}</h1>
+        {% endif %}
+
+        <div class="products-container">
+            {% if products != [] %}
+                {% for product in products %}
+                    <div class="product-card">
+                        <a href="/product/{{ product[0] }}">
+                            <img src="/static/images/products/{{ product[0] }}.jpg" alt="{{ product[3] }}">
+                        </a>
+                        <h1>{{ product[2] }}</h1>
+                        <h2>£{{ "%.2f"|format(product[4]) }}</h2>
+
+                        {% if product[5] > 0 %}
+                            <a href="/add-to-basket/{{ product[0] }}" class="add-btn">Add to basket</a>
+                            <h3 class="in-stock">{{ product[5] }} in stock</h3>
+                        {% else %}
+                            <button class="out-of-stock">Add to basket</button>
+                            <h3 class="out-of-stock">Out of stock</h3>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+        </div>
+                <h2 class="end">Congratulation! You've reached the end.</h2>
+            {% else %}
+                <h2 class="end">No products to show!</h2>
+            {% endif %}
+    </div>
+
+    {% include 'footer.html' %}
+</body>
+</html>

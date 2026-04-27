@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLH | {{ producer[1] }}</title>
+    <link rel="icon" href="/static/images/company_identity/GLH_logo.ico">
+    <link rel="stylesheet" href="/static/css/producer_dashboard.css">
+    <script src="/static/js/producer_dashboard.js" defer></script>
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <h1 class="welcome">Welcome {{ producer[1] }}</h1>
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+
+    <div class="details">
+        <a href="#" class="details" id="details">
+            <img src="/static/images/icons/dashboard_edit_details.png"
+                     alt="Green icon with a user profile and lines to resemble sentences and a pencil">
+            <p>View & edit details</p>
+        </a>
+    </div>
+    <div class="popup" id="details-popup">
+        <div class="popup-details">
+            <img src="/static/images/icons/about-profile.png" alt="Generic profile icon of a man in a suit"><br>
+            <form action="/edit-producer-details" method="post">
+                <label for="name">Name</label><br>
+                <input type="text" id="name" name="name" placeholder="{{ producer[1] }}"><br>
+
+                <label for="email">Email</label><br>
+                <input type="email" id="email" name="email" placeholder="{{ producer[2] }}"><br>
+
+                <label for="password">Password</label><br>
+                <input type="password" name="password" id="password"
+                   pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                   title="Must contain at least one number and one uppercase and lowercase letter,
+                   and at least 8 or more characters" placeholder="**********"><br>
+
+                <label for="about">About</label>
+                <input type="text" id="about" name="about" placeholder="{{ producer[4] }}">
+
+                <button type="submit" class="like" name="foo" value="bar">Submit</button>
+
+                <span class="close-btn">&times;</span>
+            </form>
+        </div>
+    </div>
+
+    <h2 class="subtitle">Current Orders</h2>
+    {% if order_list %}
+        <div class="order-container">
+            {% for order in order_list %}
+                <div class="order-card">
+                    <h1>Ordered on: {{ order.order_date }}</h1>
+                    <h1>Product: {{ order.product_name }}</h1>
+                    <h1>Quantity: {{ order.quantity }}</h1>
+                    <h1>Method: {{ order.method }}</h1>
+                    <h1>Date for: {{ order.col_del_date }}</h1>
+
+                    <form method="POST" action="/update-order-status/{{ order.order_id }}">
+                        <h1>Status:
+                            <select name="status" onchange="this.form.submit()">
+                                <option value="Ordered" {{ 'selected' if order.status == 'Ordered' else '' }}>Ordered</option>
+                                <option value="Packed" {{ 'selected' if order.status == 'Packed' else '' }}>Packed</option>
+                                <option value="Collected/Delivered" {{ 'selected' if order.status == 'Collected/Delivered' else '' }}>Collected/Delivered</option>
+                            </select>
+                        </h1>
+                    </form>
+
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <h2 class="empty">No orders to show</h2>
+    {% endif %}
+
+    <h2 class="subtitle">Products</h2>
+    <a href="#" id="add-product-btn" class="add-btn" style="margin-left: 20px">
+      Add product
+    </a>
+
+    <div id="add-product-popup" class="popup">
+      <div class="popup-details">
+        <span class="close-btn">&times;</span>
+        <h2>Add Product</h2>
+
+        <form id="add-product-form" action="/add-product" method="post" enctype="multipart/form-data">
+          <label for="image">Product Image:</label>
+          <input type="file" id="image" name="image" accept="image/jpeg" required>
+
+          <label for="name">Product Name:</label>
+          <input type="text" name="name" id="name" required>
+
+          <label for="price">Price (£):</label>
+          <input type="" name="price" id="price" step="0.01" required>
+
+          <label for="stock">Stock Count:</label>
+          <input type="number" name="stock" id="stock" required>
+
+          <label for="description">Description:</label>
+          <input type="text" name="description" id="description" required>
+
+          <button type="submit">Add Product</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="products-container">
+        {% if products != [] %}
+            {% for product in products %}
+                <div class="product-card">
+                        <img src="/static/images/products/{{ product[0] }}.jpg" alt="{{ product[3] }}">
+                    <h1>{{ product[2] }}</h1>
+                    <h2>£{{ "%.2f"|format(product[4]) }}</h2>
+                    <a href="/update-product/{{ product[0] }}" class="add-btn">Edit product</a>
+                    {% if product[5] > 0 %}
+                        <h3 class="in-stock">{{ product[5] }} in stock</h3>
+                    {% else %}
+                        <h3 class="out-of-stock">Out of stock</h3>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <h2 class="end">Congratulation! You've reached the end.</h2>
+        {% else %}
+            <h2 class="end">No products to show!</h2>
+        {% endif %}
+    </div>
+
+
+
+    {% include 'footer.html' %}
+</body>
+</html>

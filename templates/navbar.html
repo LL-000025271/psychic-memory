@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Navbar</title>
+
+<link rel="stylesheet" href="/static/css/navbar.css">
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+  <!-- LEFT -->
+  <div class="nav-left">
+    <a href="/"><img src="/static/images/company_identity/GLH_logo.jpg" alt="Logo" class="logo"></a>
+    <div class="title">Greenfield Local Hub</div>
+  </div>
+
+  <!-- CENTER -->
+  <div class="nav-center">
+    <form action="/product-search" method="post">
+      <label for="product-search"></label>
+      <input type="text" name="product-search" id="product-search" class="search-box" placeholder="Search products...">
+    </form>
+      <button class="nav-btn"><a href="/about">About</a></button>
+    <button class="nav-btn"><a href="/products">Products</a></button>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="nav-right">
+    <!-- CART IMAGE -->
+      {% if log_in == None %}
+        <div class="basket-wrapper">
+          <div class="basket-number">
+            {% if total_quantity == 0 %}
+
+            {% elif total_quantity > 9 %}
+              <img src="/static/images/icons/9+.png" alt="Green circle with a green 9+ in it">
+            {% else %}
+              <img src="/static/images/icons/{{ total_quantity }}.png"
+                   alt="Green circle with a green {{ total_quantity }} in it">
+            {% endif %}
+          </div>
+          <a href="/basket">
+              <img src="/static/images/icons/navbar_shopping_basket.png" alt="Black shopping basket" class="basket-img">
+          </a>
+        </div>
+        <div class="login"><a href="/log-in">Log in</a></div>
+        <div class="signup"><a href="/sign-up">Sign up</a></div>
+      {% elif log_in == 'customer' %}
+        <div class="basket-wrapper">
+          <div class="basket-number">
+            {% if total_quantity == 0 %}
+
+            {% elif total_quantity > 9 %}
+              <img src="/static/images/icons/9+.png" alt="Green circle with a green 9+ in it">
+            {% else %}
+              <img src="/static/images/icons/{{ total_quantity }}.png"
+                   alt="Green circle with a green {{ total_quantity }} in it">
+            {% endif %}
+          </div>
+            <a href="/basket">
+                <img src="/static/images/icons/navbar_shopping_basket.png" alt="Black shopping basket" class="basket-img">
+            </a>
+          </div>
+        <div class="login"><a href="/customer-dashboard">Dashboard</a></div>
+        <div class="signup"><a href="/logout">Logout</a></div>
+      {% elif log_in == 'producer' %}
+        <div class="login"><a href="/producer-dashboard">Dashboard</a></div>
+        <div class="signup"><a href="/logout">Logout</a></div>
+      {% endif %}
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
+</div>
+
+</body>
+</html>

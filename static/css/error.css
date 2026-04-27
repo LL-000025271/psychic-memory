@@ -1,0 +1,60 @@
+/* Error Section */
+.error-section {
+    text-align: center;
+    margin: 200px;
+    vertical-align: top;
+}
+
+/* Button Styling */
+.error-section button {
+    width: 25%;
+    padding: 12px;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    background-color: #745001;
+    border: 2px solid #745001;
+}
+
+/* Hover Effect for Button */
+.error-section button:hover {
+    background-color: #42B00F;
+    color: #FFFFFF;
+    border: 2px solid #42B00F;
+}
+
+/* Media Queries for Mobile */
+@media screen and (max-width: 768px) {
+    /* Adjust error section for smaller screens */
+    .error-section {
+        margin: 150px auto;
+        width: 80%; /* Make section take up more space */
+    }
+
+    /* Adjust button size for tablets and mobile */
+    .error-section button {
+        width: 50%; /* Button will take up half the width */
+        font-size: 14px; /* Reduce font size */
+        padding: 10px; /* Reduce padding for better fit */
+    }
+}
+
+/* Extra small devices (max-width: 480px) */
+@media screen and (max-width: 480px) {
+    /* Further adjust error section */
+    .error-section {
+        margin: 100px auto;
+        width: 90%; /* Make it take almost full width */
+    }
+
+    /* Adjust button size for smaller screens */
+    .error-section button {
+        width: 70%; /* Button will take up more width */
+        font-size: 14px; /* Keep the font size small */
+        padding: 8px; /* Slightly smaller padding */
+    }
+}

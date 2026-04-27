@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLH | 404</title>
+    <link rel="icon" href="/static/images/company_identity/GLH_logo.ico">
+    <link rel="stylesheet" href="/static/css/error.css">
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="error-section">
+        <img src="/static/images/company_identity/GLH_logo.jpg" alt="GLH Logo">
+        <h1>404 | This page doesn't exist</h1>
+        <h2>I got lost!</h2>
+        <button onclick="history.back()">Go Back</button>
+        <br>
+        <br>
+        <a href="/home">
+            <button>Go Home</button>
+        </a>
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

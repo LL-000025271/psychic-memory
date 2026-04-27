@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLH | Basket ({{ total_quantity }})</title>
+    <link rel="icon" href="/static/images/company_identity/GLH_logo.ico">
+    <link rel="stylesheet" href="/static/css/basket.css">
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <h2>Your Basket</h2>
+
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+    {% if basket %}
+        <div class="basket-container">
+
+        {% for item in basket %}
+          <div class="basket-item">
+
+            <!-- Image -->
+            <img src="/static/images/products/{{ item.id }}.jpg" alt="{{ item.description }}}}">
+
+            <!-- Info -->
+            <div class="basket-info">
+              <h4>{{ item.name }}</h4>
+              <p>£{{ item.price }}</p>
+              <p>Quantity: {{ item.quantity }}</p>
+            </div>
+
+            <!-- Total -->
+            <div class="basket-price">
+              £{{ item.subtotal }}
+            </div>
+
+            <!-- Controls -->
+            <div class="basket-quantity">
+              <a href="/add-to-basket/{{ item.id }}" class="quantity-add">+</a>
+              <a href="/subtract-from-basket/{{ item.id }}" class="quantity-subtract">-</a>
+            </div>
+
+          </div>
+        {% endfor %}
+        <div class="checkout">
+            <h2>Total: £{{ total }}</h2>
+            <a href="/checkout">Checkout</a>
+        </div>
+
+</div>
+    {% else %}
+        <div class="empty-basket-container">
+            <img src="/static/images/icons/navbar_shopping_basket.png" alt="Black shopping basket">
+            <p>Your basket is empty</p>
+            <a href="/products">View our products to add to your basket</a>
+        </div>
+    {% endif %}
+        {% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLH | {{ product[2] }}</title>
+    <link rel="icon" href="/static/images/company_identity/GLH_logo.ico">
+    <link rel="stylesheet" href="/static/css/individual_product.css">
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <h1 class="product-name">{{ product[2] }}</h1>
+    <h2 class="product-price">{{ producer[1] }} | £{{ "%.2f"|format(product[4]) }}</h2>
+    <img class="product" src="/static/images/products/{{ product[0] }}.jpg" alt="{{ product[3] }}">
+    <div class="button-group">
+        {% if product[5] > 0 %}
+            <h3 class="in-stock">{{ product[5] }} in stock</h3>
+            <a href="/add-to-basket/{{ product[0] }}" class="add-btn">Add to basket</a>
+            {% else %}
+                <h3 class="out-of-stock">Out of stock</h3>
+                <button class="out-of-stock">Add to basket</button>
+            {% endif %}
+        <a href="/about#{{ producer[0] }}" class="add-btn secondary">Learn more about producer</a>
+    </div>
+    <h3 class="description">Product Description</h3>
+    <h4 class="description">{{ product[3] }}</h4>
+
+    <div class="review">
+        <img src="/static/images/icons/about-profile.png" alt="Generic profile icon of a man in a suit">
+        <h1>"Best product around the area."</h1>
+        <h2>Full name</h2>
+        <h3>Customer</h3>
+    </div>
+
+    {% include 'footer.html' %}
+
+</body>
+</html>

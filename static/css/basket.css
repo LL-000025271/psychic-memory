@@ -1,0 +1,267 @@
+/* Header Section */
+h2 {
+    text-align: center;
+    font-size: 200%;
+}
+
+.message {
+    text-align: center;
+    font-size: 100%;
+}
+
+/* Basket Container */
+.basket-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 10px;
+}
+
+/* Basket Item */
+.basket-item {
+    display: grid;
+    grid-template-columns: 100px 1fr 120px 80px;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Product Image */
+.basket-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Product Info */
+.basket-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.basket-info h4 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.basket-info p {
+    margin: 0;
+    color: #252020;
+    font-size: 14px;
+}
+
+/* Price */
+.basket-price {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Quantity Controls */
+.basket-quantity {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quantity-add,
+.quantity-subtract {
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.2s ease;
+}
+
+.quantity-add {
+    background-color: #42B00F;
+}
+
+.quantity-add:hover {
+    background-color: #745001;
+}
+
+.quantity-subtract {
+    background-color: #ff0000;
+}
+
+.quantity-subtract:hover {
+    background-color: #745001;
+}
+
+/* Body */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Empty Basket Container */
+.empty-basket-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.empty-basket-container img {
+    width: 120px;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+/* Empty Basket Text */
+.empty-basket-container p {
+    font-size: 28px;
+    color: #222;
+    margin-bottom: 25px;
+}
+
+/* Button Link */
+.empty-basket-container a {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #42B00F;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.empty-basket-container a:hover {
+    background-color: #745001;
+    transform: scale(1.05);
+}
+
+/* Checkout Button */
+.checkout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.checkout a {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #42B00F;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.checkout a:hover {
+    background-color: #745001;
+    transform: scale(1.05);
+}
+
+/* Media Queries for Mobile */
+@media screen and (max-width: 768px) {
+    /* Basket Item */
+    .basket-item {
+        grid-template-columns: 80px 1fr 100px 80px;
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .basket-item img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .basket-info h4 {
+        font-size: 16px;
+    }
+
+    .basket-info p {
+        font-size: 12px;
+    }
+
+    .basket-price {
+        font-size: 14px;
+    }
+
+    .quantity-add, .quantity-subtract {
+        font-size: 14px;
+        padding: 5px 10px;
+    }
+
+    /* Empty Basket Text */
+    .empty-basket-container p {
+        font-size: 24px;
+    }
+
+    /* Button Link */
+    .empty-basket-container a,
+    .checkout a {
+        padding: 12px 24px;
+        font-size: 14px;
+    }
+}
+
+/* Extra Small Devices (Max-width 480px) */
+@media screen and (max-width: 480px) {
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .message {
+        font-size: 0.9rem;
+    }
+
+    /* Basket Item */
+    .basket-item {
+        grid-template-columns: 1fr; /* Stack elements */
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .basket-item img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .basket-info h4 {
+        font-size: 14px;
+    }
+
+    .basket-info p {
+        font-size: 12px;
+    }
+
+    .basket-price {
+        font-size: 14px;
+    }
+
+    .quantity-add, .quantity-subtract {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    /* Empty Basket Text */
+    .empty-basket-container p {
+        font-size: 20px;
+    }
+
+    /* Button Link */
+    .empty-basket-container a,
+    .checkout a {
+        padding: 10px 20px;
+        font-size: 12px;
+    }
+}

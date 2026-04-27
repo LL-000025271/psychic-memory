@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLH | Checkout</title>
+    <link rel="icon" href="/static/images/company_identity/GLH_logo.ico">
+    <link rel="stylesheet" href="/static/css/checkout.css">
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <div class="container">
+        <!-- LEFT: CART -->
+        <div class="cart">
+            <h2>Checkout</h2>
+
+            <div class="cart-items">
+                {% for item in basket %}
+                <div class="cart-item">
+                    <img src="/static/images/products/{{ item.id }}.jpg">
+                    <div class="cart-details">
+                        <h4>{{ item.name }}</h4>
+                        <p>£{{ item.price }}</p>
+                        <p>Quantity: {{ item.quantity }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+                <a href="/basket">
+                    <button class="back-btn">Back to basket</button>
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT: ORDER -->
+        <div class="order-box">
+            <h3>Order</h3>
+            <form action="/checkout" method="post">
+                <div class="option-group">
+                    <input type="radio" id="collection" name="method" value="Collection" required>
+                    <label for="collection">Collection</label>
+
+                    <input type="radio" id="delivery" name="method" value="Delivery" required>
+                    <label for="delivery">Delivery</label>
+                </div>
+                <label for="date">Collection/Delivery Date</label>
+                <input type="date" id="date" name="date" required>
+
+                <label for="payment">Payment Method</label>
+                <input type="text" id="payment" name="payment" value="Pay on collection/delivery" readonly>
+                {% if loyalty_list != [] %}
+                    <label for="loyalty">Loyalty</label>
+                    <select id="loyalty" name="loyalty">
+                        {% for num in loyalty_list %}
+                            <option value="{{ num }}">£ {{ num }}</option>
+                        {% endfor %}
+                    </select>
+                {% endif %}
+                <div class="total">
+                    <p>Total Price: £{{ total }} - loyalty selected above </p>
+                </div>
+
+                <div>
+                    <h4>Customer details</h4>
+                    <label for="name">Name</label>
+                    <input name="name" id="name" type="text" value="{{ customer[1] }}" readonly>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="{{ customer[2] }}" readonly>
+                </div>
+
+                <button type="submit" class="like" name="foo" value="bar">Place Order</button>
+
+            </form>
+        </div>
+
+
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

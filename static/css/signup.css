@@ -1,0 +1,184 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eeeeee;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.top p {
+    color: #ff0000;
+}
+
+/* Container layout */
+.customer-signup,
+.producer-signup {
+    display: inline-block;
+    width: 300px;
+    padding: 30px 20px;
+    margin: 40px 60px;
+    border-radius: 40px;
+    background-color: #f5f5f5;
+    vertical-align: top;
+}
+
+/* Customer box (green border) */
+.customer-signup {
+    text-align: center;
+    border: 2px solid #42B00F;
+}
+
+/* Producer box (brown border) */
+.producer-signup {
+    text-align: center;
+    border: 2px solid #745001;
+}
+
+/* Headings */
+h1 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+    display: block;
+    text-align: left;
+    margin: 10px 0 5px 10%;
+    font-size: 14px;
+}
+
+/* Customer inputs (brown border) */
+.customer-signup input[type="text"],
+.customer-signup input[type="email"],
+.customer-signup input[type="password"] {
+    width: 80%;
+    padding: 10px;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border: 2px solid #745001;
+}
+
+/* Producer inputs (green border) */
+.producer-signup input[type="text"],
+.producer-signup input[type="email"],
+.producer-signup input[type="password"] {
+    width: 80%;
+    padding: 10px;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border: 2px solid #42B00F;
+}
+
+/* Submit buttons */
+input[type="submit"] {
+    width: 80%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Customer button (brown) */
+.customer-signup input[type="submit"] {
+    background-color: #745001;
+    border: 2px solid #745001;
+    color: white;
+}
+
+/* Producer button (green) */
+.producer-signup input[type="submit"] {
+    border: 2px solid #42B00F;
+    color: #42B00F;
+}
+
+/* Hover effects */
+.customer-signup input[type="submit"]:hover {
+    background-color: #FFFFFF;
+    border: 2px solid #745001;
+    color: #745001;
+}
+
+.producer-signup input[type="submit"]:hover {
+    background-color: #42B00F;
+    color: #FFFFFF;
+    border: 2px solid #42B00F;
+}
+
+/* Media Queries for Mobile Responsiveness */
+
+/* For tablets and smaller screens */
+@media screen and (max-width: 768px) {
+    .customer-signup,
+    .producer-signup {
+        width: 80%;
+        margin: 20px auto;
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    label {
+        margin-left: 5%;
+        font-size: 13px;
+    }
+
+    .customer-signup input[type="text"],
+    .customer-signup input[type="email"],
+    .customer-signup input[type="password"],
+    .producer-signup input[type="text"],
+    .producer-signup input[type="email"],
+    .producer-signup input[type="password"] {
+        width: 90%;
+    }
+
+    input[type="submit"] {
+        width: 90%;
+        font-size: 14px;
+    }
+}
+
+/* For mobile devices */
+@media screen and (max-width: 480px) {
+    .customer-signup,
+    .producer-signup {
+        width: 90%;
+        padding: 15px 10px;
+    }
+
+    h1 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    label {
+        margin-left: 5%;
+        font-size: 12px;
+    }
+
+    .customer-signup input[type="text"],
+    .customer-signup input[type="email"],
+    .customer-signup input[type="password"],
+    .producer-signup input[type="text"],
+    .producer-signup input[type="email"],
+    .producer-signup input[type="password"] {
+        width: 90%;
+    }
+
+    input[type="submit"] {
+        width: 90%;
+        font-size: 14px;
+    }
+}

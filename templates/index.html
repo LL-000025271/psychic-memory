@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLH | Home</title>
+    <link rel="icon" href="/static/images/company_identity/GLH_logo.ico">
+    <link rel="stylesheet" href="/static/css/index.css">
+    <script src="/static/js/index.js" defer></script>
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="main-hero">
+        <h1>Greenfield Local Hub</h1>
+        <h2>Your one-stop local shop.</h2>
+        <ul>
+            <li><a href="/products">Order from us</a></li>
+            <li><a href="/about">Learn more</a></li>
+        </ul>
+    </div>
+    <img src="/static/images/decorative/index_fruit_and_veg.jpg" alt="Picture of fruit and vegetables" class="full-pic">
+
+    <div class="our-products">
+        <div class="our-products-text">
+            <h1 id="our-products">Our Products</h1>
+            <h2>
+                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque
+                sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor.
+                Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia
+                integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per
+                conubia nostra inceptos himenaeos.
+            </h2>
+            <a href="/products" class="btn">View all our Products</a>
+        </div>
+
+    <img src="/static/images/decorative/index_farm_shop.jpg" alt="Photo of GLH Farm Shop">
+    </div>
+
+    {% if products %}
+        <div class="products-container">
+            {% for product in products %}
+                <div class="product-card">
+                    <a href="/product/{{ product[0] }}"><img src="/static/images/products/{{ product[0] }}.jpg" alt="{{ product[3] }}"></a>
+                    <h1>{{ product[2] }}</h1>
+                    <h2>£{{ product[4] }}</h2>
+
+                    {% if product[5] > 0 %}
+                        <a href="/add-to-basket/{{ product[0] }}" class="add-btn">Add to basket</a>
+                        <h3 class="in-stock">{{ product[5] }} in stock</h3>
+                    {% else %}
+                        <button class="out-of-stock">Add to basket</button>
+                        <h3 class="out-of-stock">Out of stock</h3>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="our-producers">
+        <div class="our-producers-text">
+            <h1 id="our-producers">Our Producers</h1>
+            <h2>
+                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque
+                sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor.
+                Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia
+                integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per
+                conubia nostra inceptos himenaeos.
+            </h2>
+            <a href="/about#producers" class="btn">Learn more</a>
+        </div>
+        <img src="/static/images/decorative/index_our_producers.jpg" alt="Photo of farmers at work">
+    </div>
+    <div class="services" id="services">
+        <div class="service">
+            <h1>Local Produce</h1>
+            <h2>Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque
+                faucibus ex. Adipiscing elit quisque faucibus ex sapien vitae pellentesque.</h2>
+        </div>
+
+        <div class="service">
+            <h1>Friendly Staff</h1>
+            <h2>Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque
+                faucibus ex. Adipiscing elit quisque faucibus ex sapien vitae pellentesque.</h2>
+        </div>
+
+        <div class="service">
+            <h1>Loyal Customers</h1>
+            <h2>Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque
+                faucibus ex. Adipiscing elit quisque faucibus ex sapien vitae pellentesque.</h2>
+        </div>
+    </div>
+
+    <div class="reviews-section">
+        <h1 id="reviews">Reviews</h1>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit.</p>
+
+        <div class="carousel">
+            <button class="prev">&#10094;</button>
+
+            <div class="carousel-track">
+
+                <div class="review-card">
+                    <h3>Name</h3>
+                    <span>MM-YYYY</span>
+                    <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur
+                        adipiscing elit quisque faucibus.</p>
+                </div>
+
+                <div class="review-card">
+                    <h3>Name</h3>
+                    <span>MM-YYYY</span>
+                    <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur
+                        adipiscing elit quisque faucibus.</p>
+                </div>
+
+                <div class="review-card">
+                    <h3>Name</h3>
+                    <span>MM-YYYY</span>
+                    <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur
+                        adipiscing elit quisque faucibus.</p>
+                </div>
+
+                <div class="review-card">
+                    <h3>Name</h3>
+                    <span>MM-YYYY</span>
+                    <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur
+                        adipiscing elit quisque faucibus.</p>
+                </div>
+            </div>
+            <button class="next">&#10095;</button>
+
+        </div>
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

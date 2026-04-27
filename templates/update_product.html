@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GLH | {{ product[2] }}</title>
+    <link rel="icon" href="/static/images/company_identity/GLH_logo.ico">
+    <link rel="stylesheet" href="/static/css/update_product.css">
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="center-wrapper">
+        <div class="product-update">
+            <h1>Edit Product</h1>
+
+            <h2>{{ product[2] }}</h2>
+            <img src="/static/images/products/{{ product[0] }}.jpg" alt="{{ product[3] }}">
+
+            <form action="/update-product/{{ product[0] }}" method="post">
+                <label for="product-name">Name</label><br>
+                <input type="text" name="product-name" id="product-name" placeholder="{{ product[2] }}"><br>
+
+                <label for="product-price">Price</label><br>
+                <input type="number" name="product-price" id="product-price" step="0.01" placeholder="£{{ "%.2f"|format(product[4]) }}"><br>
+
+                <label for="product-stock">Stock</label><br>
+                <input type="number" name="product-stock" id="product-stock" placeholder="{{ product[5] }}"><br>
+
+                <label for="product-description">Description</label><br>
+                <input type="text" name="product-description" id="product-description"
+                       placeholder="{{ product[3] }}"><br><br>
+
+                <button type="submit" class="like" name="foo" value="bar">Submit</button><br><br>
+         </form>
+            <a href="/delete-product/{{ product[0] }}" class="add-btn">Delete Product</a>
+        </div>
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

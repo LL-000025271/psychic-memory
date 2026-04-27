@@ -1,0 +1,260 @@
+/* ABOUT US SECTION */
+.about-us {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: auto;
+    text-align: left;
+}
+
+/* Text container */
+.about-us-text {
+    flex: 1;
+}
+
+.about-us h1 {
+    font-size: 2.5rem;
+    color: #42B00F;
+    margin-bottom: 20px;
+}
+
+.about-us h2 {
+    font-size: 1.1rem;
+    color: #252020;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* Image styling */
+.about-us img {
+    flex: 1;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+}
+
+/* Button styling */
+.btn {
+    display: inline-block;
+    background-color: #42B00F;
+    color: #FFFFFF;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #745001;
+}
+
+/* LOCATION SECTION */
+.location {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 80px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* TEXT */
+.location-text {
+    flex: 1;
+    text-align: left;
+    max-width: 500px;
+}
+
+.location h1 {
+    font-size: 2.5rem;
+    color: #42B00F;
+    margin-bottom: 20px;
+}
+
+.location h2 {
+    font-size: 1.1rem;
+    color: #252020;
+    margin-bottom: 30px;
+    line-height: 1;
+    text-align: left;
+    white-space: pre-line;
+}
+
+/* IMAGE */
+.location img {
+    flex: 1;
+    max-width: 300px;
+    width: 100%;
+}
+
+/* Page headings */
+.page-title {
+    font-size: 2.2rem;
+    margin-bottom: 0.3rem;
+    color: #42B00F;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #252020;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+/* Container */
+.producers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+/* Card layout */
+.producer-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-left: 20px;
+    margin-right: 20px;
+    padding: 30px;
+    border: 2px solid #42B00F;
+    border-radius: 8px;
+
+    background-color: #f9f9f9;
+    transition: all 0.2s ease;
+}
+
+/* Hover effect (optional but nice) */
+.producer-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+}
+
+/* Profile */
+.producer-profile {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ddd;
+}
+
+/* Info section */
+.producer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Text styles */
+.producer-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    color: #42B00F;
+}
+
+.producer-description {
+    font-size: 1rem;
+    color: #252020;
+    margin: 0;
+}
+
+.producer-email {
+    font-size: 0.95rem;
+    color: #777;
+    margin: 0;
+}
+
+/* Media Queries for Mobile */
+@media screen and (max-width: 768px) {
+    /* ABOUT US SECTION */
+    .about-us {
+        flex-direction: column;
+        gap: 30px;
+        padding: 40px 20px;
+    }
+
+    .about-us img {
+        max-width: 100%;
+        margin-top: 20px;
+    }
+
+    /* LOCATION SECTION */
+    .location {
+        flex-direction: column;
+        gap: 30px;
+        padding: 40px 20px;
+    }
+
+    .location-text {
+        max-width: 100%;
+    }
+
+    .location img {
+        max-width: 100%;
+    }
+
+    /* Producer Cards */
+    .producers-container {
+        gap: 15px;
+    }
+
+    .producer-card {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .producer-profile {
+        width: 100px;
+        height: 100px;
+    }
+
+    .producer-name {
+        font-size: 1.2rem;
+    }
+
+    .producer-description {
+        font-size: 0.9rem;
+    }
+
+    .producer-email {
+        font-size: 0.85rem;
+    }
+}
+
+/* Extra small mobile devices */
+@media screen and (max-width: 480px) {
+    .about-us h1 {
+        font-size: 2rem;
+    }
+
+    .about-us h2 {
+        font-size: 1rem;
+    }
+
+    .location h1 {
+        font-size: 2rem;
+    }
+
+    .location h2 {
+        font-size: 1rem;
+    }
+
+    .page-title {
+        font-size: 1.8rem;
+    }
+
+    .page-subtitle {
+        font-size: 1rem;
+    }
+}
